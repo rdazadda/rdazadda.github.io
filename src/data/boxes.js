@@ -13,11 +13,6 @@ export const boxes = [
     slides: [
       { image: '/images/home/about-1.webp', fill: 'center' },
       { image: '/images/home/about-2.webp', fill: 'center' },
-      { image: '/images/home/about-3.webp', fill: 'center' },
-      { image: '/images/home/about-4.webp', fill: 'center' },
-      { image: '/images/home/about-5.webp', fill: 'center' },
-      { image: '/images/home/about-6.webp', fill: 'center' },
-      { image: '/images/home/about-7.webp', fill: 'center' },
     ],
   },
   {
