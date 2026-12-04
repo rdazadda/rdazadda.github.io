@@ -72,7 +72,7 @@ export const entries = [
     links: [
       { label: 'CRAN', href: 'https://cran.r-project.org/web/packages/bayesqm/index.html' },
       { label: 'GitHub', href: 'https://github.com/rdazadda/bayesqm' },
-      { label: 'Docs', href: 'https://rdazadda.github.io/bayesqm/' },
+      { label: 'Package website', href: 'https://rdazadda.github.io/bayesqm/' },
     ],
     reference: 'Azadda, R. D., Agbi-Kaiser, H. O., Robinson, H. D., AK-ACE Team, Hueffer, K., Peter, T., & Rasmus, S. (2026). bayesqm: Bayesian Q methodology with an exact rank-order likelihood for forced Q sorts. R package version 0.2.0. https://github.com/rdazadda/bayesqm',
     bibtex: `@Manual{azadda2026bayesqm,
@@ -94,7 +94,7 @@ export const entries = [
     links: [
       { label: 'CRAN', href: 'https://CRAN.R-project.org/package=actiRhythm' },
       { label: 'GitHub', href: 'https://github.com/rdazadda/actiRhythm' },
-      { label: 'Docs', href: 'https://rdazadda.github.io/actiRhythm/' },
+      { label: 'Package website', href: 'https://rdazadda.github.io/actiRhythm/' },
     ],
     reference: 'Azadda, R. D., Agbi-Kaiser, H. O., AK CEAL Team, & Rasmus, S. (2026). actiRhythm: Circadian Rest-Activity Rhythm Analysis. R package version 0.1.0, https://github.com/rdazadda/actiRhythm.',
     bibtex: `@Manual{azadda2026actirhythm,
@@ -115,7 +115,7 @@ export const entries = [
     images: ['/images/software/canhrcolors.png'],
     links: [
       { label: 'GitHub', href: 'https://github.com/rdazadda/CANHR-color-schemes' },
-      { label: 'Docs', href: 'https://rdazadda.github.io/CANHR-color-schemes/' },
+      { label: 'Package website', href: 'https://rdazadda.github.io/CANHR-color-schemes/' },
     ],
     reference: 'Azadda, R. D., Grogan-Kaylor, A., & Lee, K. (2026). canhrcolors: CANHR Colors for R and Stata. R package version 1.1.0. https://github.com/rdazadda/CANHR-color-schemes',
     bibtex: `@Manual{azadda2026canhrcolors,
@@ -136,7 +136,7 @@ export const entries = [
     images: ['/images/software/sleepwaker.png'],
     links: [
       { label: 'GitHub', href: 'https://github.com/rdazadda/sleepwaker' },
-      { label: 'Docs', href: 'https://rdazadda.github.io/sleepwaker/' },
+      { label: 'Package website', href: 'https://rdazadda.github.io/sleepwaker/' },
     ],
     reference: 'Azadda R, Grogan-Kaylor A, Lee K (2025). sleepwaker: Detect Sleep and Wake Periods from Accelerometry Data. R package version 0.1.0, https://github.com/rdazadda/sleepwaker.',
     bibtex: `@Manual{azadda2025sleepwaker,
