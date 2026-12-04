@@ -11,8 +11,8 @@ export const boxes = [
     title: 'About',
     link: '/about/',
     slides: [
-      { image: '/images/home/about-1.webp', fill: 'center' },
-      { image: '/images/home/about-2.webp', fill: 'center' },
+      { image: '/images/home/about-group.webp', fill: 'center' },
+      { image: '/images/home/about-red-cardigan.webp', fill: 'center' },
     ],
   },
   {

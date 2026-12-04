@@ -1,6 +1,6 @@
 export const pictures = [
-  '/images/about/about-1.jpg',
-  '/images/about/about-2.jpg',
+  '/images/about/about-group.jpg',
+  '/images/about/about-red-cardigan.jpg',
 ];
 
 export const sections = [
