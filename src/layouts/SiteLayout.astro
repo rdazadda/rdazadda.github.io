@@ -16,9 +16,8 @@ const summary = description && plain(description);
 const address = new URL(Astro.url.pathname, Astro.site).href;
 const picture = new URL(site.share.image, Astro.site).href;
 const sections = boxes.map((box) => ({ title: box.title, link: box.link }));
-const built = new Date();
-const updated = built.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
-const year = built.getFullYear();
+const updated = new Date().toLocaleDateString('en-US', { timeZone: 'America/Anchorage', month: 'long', day: 'numeric', year: 'numeric' });
+const year = updated.slice(-4);
 ---
 
 <html lang="en">
