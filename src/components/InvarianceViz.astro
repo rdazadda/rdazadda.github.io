@@ -1,0 +1,522 @@
+---
+import { FACTORS, TESTS } from '../data/nine-tests.js';
+import { SCHOOLS } from '../data/two-schools.js';
+import { analyze, shrink } from '../lib/invariance.js';
+import { BRIEFS, FREES, MATTERS, PARTS, SEQUENCE, START, diagram, legend, panel } from '../lib/invariance-views.js';
+
+const result = shrink(analyze(SCHOOLS, TESTS.map((test) => test.factor)));
+const abilities = FACTORS.map((factor, f) => ({ ...factor, tests: TESTS.map((test, i) => ({ label: test.label, factor: test.factor, i })).filter((test) => test.factor === f) }));
+const rows = [
+  { part: 3, key: 'free', label: 'Free the intercept of', options: FREES, long: true },
+  { part: 5, key: 'matter', label: 'Intercepts', options: MATTERS },
+];
+---
+
+<div class="invariance">
+  <div class="parts" role="group" aria-label="Part">
+    {
+      PARTS.map((name, k) => (
+        <button type="button" data-key="part" data-value={k + 1} data-text={name} aria-pressed={String(START.part === k + 1)}>
+          <span>{k + 1}</span>{name}
+        </button>
+      ))
+    }
+  </div>
+
+  <div data-part="1" hidden={START.part !== 1}>
+    <p class="brief">{BRIEFS[0]}</p>
+    <div class="choices">
+      {
+        abilities.map(({ name, tests }) => (
+          <div class="choice-row" role="group" aria-label={name}>
+            <span class="choice-label">{name}</span>
+            <div class="tabs">
+              {tests.map(({ label, i }) => (
+                <button type="button" data-key="test" data-value={i} data-text={label} aria-pressed={String(START.test === i)}>
+                  {label}
+                </button>
+              ))}
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+
+  <div data-part="2" hidden={START.part !== 2}>
+    <p class="brief">{BRIEFS[1]}</p>
+    <div class="choices">
+      {
+        SEQUENCE.map(({ name, steps }) => (
+          <div class="choice-row" role="group" aria-label={name}>
+            <span class="choice-label long">{name}</span>
+            <div class="tabs">
+              {steps.map(({ key, number, term, plain }) => (
+                <button type="button" class="stacked" data-key="step" data-value={key} data-text={`${number} ${term}`} aria-pressed={String(START.step === key)}>
+                  {number} {term}{' '}
+                  <span>({plain})</span>
+                </button>
+              ))}
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+
+  {
+    rows.map(({ part, key, label, options, long }) => (
+      <div data-part={part} hidden={START.part !== part}>
+        <p class="brief">{BRIEFS[part - 1]}</p>
+        <div class="choices">
+          <div class="choice-row" role="group" aria-label={label}>
+            <span class:list={['choice-label', { long }]}>{label}</span>
+            <div class="tabs">
+              {options.map(([value, text]) => (
+                <button type="button" data-key={key} data-value={value} data-text={text} aria-pressed={String(START[key] === value)}>
+                  {text}
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    ))
+  }
+
+  <div data-part="4" hidden={START.part !== 4}>
+    <p class="brief">{BRIEFS[3]}</p>
+    <p class="choice-title">The test you trust for each ability</p>
+    <div class="choices">
+      {
+        abilities.map(({ key, name, tests }) => (
+          <div class="choice-row" role="group" aria-label={`Trusted test for ${name}`}>
+            <span class="choice-label">{name}</span>
+            <div class="tabs">
+              {tests.map(({ label }, j) => (
+                <button type="button" data-key={key} data-value={j} data-text={label} aria-pressed={String(START[key] === j)}>
+                  {label}
+                </button>
+              ))}
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+
+  <div>
+    <div class="diagram" set:html={diagram(result, START)} />
+    <p class="note legend">{legend(result, START)}</p>
+  </div>
+
+  <div class="panel" set:html={panel(result, START)} />
+
+  <script type="application/json" class="invariance-result" set:html={JSON.stringify(result)} />
+</div>
+
+<style>
+  .invariance {
+    --deep: #143d5e;
+    --ink: #30394f;
+    --rule: #d3dae2;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    width: 100%;
+  }
+
+  [data-part][hidden] {
+    display: none;
+  }
+
+  .parts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 34px;
+    border-top: 1px solid var(--ink);
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .brief {
+    max-width: 900px;
+    margin: 0 0 14px;
+    line-height: 1.5;
+  }
+
+  .choices {
+    border-top: 1px solid var(--rule);
+  }
+
+  .choice-title {
+    margin: 0 0 8px;
+    color: var(--c-muted);
+    font-size: 0.875rem;
+  }
+
+  .choice-row {
+    display: flex;
+    align-items: center;
+    gap: 0 28px;
+    min-height: 44px;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .choice-label {
+    flex: none;
+    width: 116px;
+    color: var(--c-muted);
+    font-size: 0.875rem;
+  }
+
+  .choice-label.long {
+    width: 170px;
+  }
+
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 28px;
+  }
+
+  button {
+    min-height: 44px;
+    margin: 0 0 -1px;
+    padding: 0;
+    border: 0;
+    border-bottom: 3px solid transparent;
+    background: none;
+    color: var(--c-text);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  button::after {
+    content: attr(data-text);
+    display: block;
+    height: 0;
+    overflow: hidden;
+    visibility: hidden;
+    font-weight: 700;
+  }
+
+  button[aria-pressed='true'] {
+    border-bottom-color: var(--deep);
+    color: var(--deep);
+    font-weight: 700;
+    cursor: default;
+  }
+
+  .stacked {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 60px;
+    line-height: 1.3;
+  }
+
+  .stacked span {
+    font-weight: 400;
+  }
+
+  button:focus-visible {
+    outline: 2px solid var(--c-link);
+    outline-offset: 2px;
+  }
+
+  .parts button {
+    min-height: 52px;
+    font-size: 1.0625rem;
+  }
+
+  .parts button span {
+    display: inline-block;
+    width: 20px;
+  }
+
+  .parts button::after {
+    padding-left: 20px;
+  }
+
+  .invariance :global(svg) {
+    display: block;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .invariance :global(svg.wide),
+  .invariance :global(svg.narrow) {
+    width: 100%;
+    height: auto;
+  }
+
+  .invariance :global(svg.narrow) {
+    display: none;
+  }
+
+  .invariance :global(.note) {
+    margin: 10px 0 0;
+    font-size: 0.875rem;
+    line-height: 20px;
+  }
+
+  .panel {
+    padding-top: 18px;
+    border-top: 1px solid var(--rule);
+  }
+
+  .panel :global(.pair) {
+    display: grid;
+    grid-template-columns: var(--first) minmax(0, 1fr);
+    align-items: start;
+    gap: 22px 44px;
+  }
+
+  .panel :global(.pair > div) {
+    min-width: 0;
+  }
+
+  .panel :global(.below) {
+    margin-top: 22px;
+  }
+
+  .panel :global(.status) {
+    margin: 0 0 10px;
+    color: var(--deep);
+    font-size: 1.125rem;
+    font-weight: 700;
+    line-height: 1.25;
+  }
+
+  .panel :global(.ask) {
+    margin: 0 0 12px;
+    line-height: 1.5;
+  }
+
+  .panel :global(.facts) {
+    border-top: 1px solid var(--rule);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .panel :global(.facts > div) {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: baseline;
+    column-gap: 16px;
+    padding: 7px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .panel :global(dt) {
+    color: var(--c-muted);
+    font-size: 0.875rem;
+  }
+
+  .panel :global(dd) {
+    text-align: right;
+  }
+
+  .panel :global(dd b) {
+    font-size: 1.25rem;
+    line-height: 26px;
+  }
+
+  .panel :global(dd + dd) {
+    grid-column: 1 / -1;
+    font-size: 0.875rem;
+  }
+
+  .panel :global(.first) {
+    color: #1f5a88;
+  }
+
+  .panel :global(.second) {
+    color: #b04a00;
+  }
+
+  .panel :global(table) {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 0.9375rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .panel :global(th),
+  .panel :global(td) {
+    padding: 7px 12px 7px 0;
+    border-bottom: 1px solid var(--rule);
+    font-weight: 400;
+    text-align: left;
+    vertical-align: middle;
+  }
+
+  .panel :global(thead th) {
+    border-top: 1px solid var(--rule);
+    color: var(--c-muted);
+    font-size: 0.875rem;
+    white-space: nowrap;
+  }
+
+  .panel :global(tr.on th),
+  .panel :global(tr.on td) {
+    font-weight: 700;
+  }
+
+  .panel :global(.fits) {
+    table-layout: fixed;
+  }
+
+  .panel :global(.fits col) {
+    width: var(--wide);
+  }
+
+  .panel :global(.fits th),
+  .panel :global(.fits td) {
+    white-space: nowrap;
+  }
+
+  .panel :global(.fits thead th) {
+    vertical-align: bottom;
+  }
+
+  .panel :global(.fits thead th[colspan]) {
+    color: var(--c-text);
+  }
+
+  .panel :global(.fits .group th) {
+    padding-top: 16px;
+    color: var(--c-muted);
+    font-size: 0.875rem;
+  }
+
+  .panel :global(.fits .school th) {
+    padding-left: 26px;
+  }
+
+  .panel :global(.fits td:nth-child(8)),
+  .panel :global(.fits thead tr:first-child th:nth-child(3)),
+  .panel :global(.fits thead tr:last-child th:nth-child(7)) {
+    padding-left: 22px;
+    border-left: 1px solid var(--rule);
+  }
+
+  .panel :global(.differences th),
+  .panel :global(.differences td) {
+    padding-top: 6px;
+    padding-bottom: 6px;
+  }
+
+  .panel :global(.differences th:nth-child(1)) {
+    width: 22%;
+  }
+
+  .panel :global(.differences th:nth-child(2)) {
+    width: 24%;
+  }
+
+  .panel :global(.differences th:nth-child(3)) {
+    width: 34%;
+  }
+
+  .panel :global(.differences th:nth-child(4)) {
+    width: 20%;
+  }
+
+  .panel :global(.name) {
+    margin: 0 0 6px;
+  }
+
+  .panel :global(table + .name) {
+    margin-top: 22px;
+  }
+
+  .panel :global(.name.on) {
+    color: var(--deep);
+    font-weight: 700;
+  }
+
+  .panel :global(.results) {
+    border-top: 1px solid var(--rule);
+  }
+
+  .panel :global(.result) {
+    display: flex;
+    align-items: center;
+    gap: 0 20px;
+    min-height: 84px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .panel :global(.result > b) {
+    flex: none;
+    width: 70px;
+  }
+
+  .panel :global(.strip) {
+    flex: none;
+    width: 540px;
+  }
+
+  .panel :global(.scale) {
+    padding-left: 90px;
+  }
+
+  .panel :global(.others) {
+    min-width: 0;
+    margin-left: 4px;
+    font-size: 0.875rem;
+    line-height: 20px;
+  }
+
+  .panel :global(.others b) {
+    display: block;
+    font-size: 0.9375rem;
+  }
+
+  .panel :global(.others span) {
+    display: block;
+  }
+
+  .panel :global(.others .label) {
+    color: var(--c-muted);
+  }
+
+  .panel :global(.same) {
+    max-width: 430px;
+    margin-top: 14px;
+  }
+
+  @media (hover: hover) {
+    button:not([aria-pressed='true']):hover {
+      color: var(--c-link);
+    }
+  }
+
+  @container sheet (max-width: 1139px) {
+    .invariance :global(svg.wide) {
+      display: none;
+    }
+
+    .invariance :global(svg.narrow) {
+      display: block;
+    }
+
+    .panel :global(.strip) {
+      width: 430px;
+    }
+
+    .panel :global(.fits col) {
+      width: var(--narrow);
+    }
+
+    .panel :global(.fits .plain) {
+      display: block;
+    }
+  }
+</style>
+
+<script>
+  import '../scripts/invariance.js';
+</script>
